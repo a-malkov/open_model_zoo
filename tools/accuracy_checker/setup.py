@@ -21,7 +21,6 @@ import sys
 import warnings
 import platform
 import subprocess  # nosec B404  # disable import-subprocess check
-from packaging.version import Version
 from pathlib import Path
 from setuptools import find_packages, setup # pylint:disable=W9902
 from setuptools.command.test import test as test_command # pylint:disable=W9902
@@ -54,6 +53,7 @@ def read(*path):
 
 def check_and_update_numpy(min_acceptable='1.15'):
     try:
+        from packaging.version import Version
         import numpy as np # pylint:disable=C0415
         update_required = Version(np.__version__) < Version(min_acceptable)
     except ImportError:
